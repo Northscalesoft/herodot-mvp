@@ -1,6 +1,10 @@
 // Herodot MVP — tek kitap (Rojek Evde), statik PWA. Backend yok.
-const LS_UI = 'herodot-mvp.uiLang';
-const LS_CONTENT = 'herodot-mvp.contentLang';
+// Dil modeli (1 Ara 2026, Burhan kararı):
+// - appLang: tek ana ayar — değişince arayüz + içerik hepsi değişir.
+// - playerLang: sadece oynatıcıdaki geçici istisna — çalan kitabın dilini değiştirir,
+//   appLang'e dokunmaz. null = appLang'i takip et.
+const LS_APP = 'herodot-mvp.appLang';
+const LS_PLAYER = 'herodot-mvp.playerLang';
 const LS_LAST = 'herodot-mvp.last';
 const AUDIO_CACHE = 'herodot-mvp-audio';
 
@@ -11,16 +15,17 @@ const LANGS = [
 ];
 
 const I18N = {
-  tr: { featured: 'Öne çıkan', listen: 'Dinle', continue: 'Kaldığın yerden devam', chapters: 'Bölümler', chapter: 'Bölüm', about: 'Kitap hakkında', back: 'Geri', download: 'İndir', downloaded: 'İndirildi', downloading: 'İndiriliyor…', speed: 'Hız', uiLang: 'Arayüz dili', contentLang: 'İçerik dili', close: 'Kapat', children: 'Çocuk hikâyesi', offlineNote: 'İndirilen bölümler çevrimdışı çalınır.', min: 'dk', notStarted: 'Henüz dinlemedin' },
-  en: { featured: 'Featured', listen: 'Listen', continue: 'Continue listening', chapters: 'Chapters', chapter: 'Chapter', about: 'About the book', back: 'Back', download: 'Download', downloaded: 'Downloaded', downloading: 'Downloading…', speed: 'Speed', uiLang: 'Interface language', contentLang: 'Content language', close: 'Close', children: "Children's story", offlineNote: 'Downloaded chapters play offline.', min: 'min', notStarted: 'Not started yet' },
-  es: { featured: 'Destacado', listen: 'Escuchar', continue: 'Seguir escuchando', chapters: 'Capítulos', chapter: 'Capítulo', about: 'Sobre el libro', back: 'Atrás', download: 'Descargar', downloaded: 'Descargado', downloading: 'Descargando…', speed: 'Velocidad', uiLang: 'Idioma de la interfaz', contentLang: 'Idioma del contenido', close: 'Cerrar', children: 'Cuento infantil', offlineNote: 'Los capítulos descargados se reproducen sin conexión.', min: 'min', notStarted: 'Aún no empezado' },
+  tr: { featured: 'Öne çıkan', listen: 'Dinle', continue: 'Kaldığın yerden devam', chapters: 'Bölümler', chapter: 'Bölüm', about: 'Kitap hakkında', back: 'Geri', download: 'İndir', downloaded: 'İndirildi', downloading: 'İndiriliyor…', speed: 'Hız', uiLang: 'Uygulama dili', bookLang: 'Kitap dili', close: 'Kapat', children: 'Çocuk hikâyesi', offlineNote: 'İndirilen bölümler çevrimdışı çalınır.', min: 'dk', notStarted: 'Henüz dinlemedin' },
+  en: { featured: 'Featured', listen: 'Listen', continue: 'Continue listening', chapters: 'Chapters', chapter: 'Chapter', about: 'About the book', back: 'Back', download: 'Download', downloaded: 'Downloaded', downloading: 'Downloading…', speed: 'Speed', uiLang: 'App language', bookLang: 'Book language', close: 'Close', children: "Children's story", offlineNote: 'Downloaded chapters play offline.', min: 'min', notStarted: 'Not started yet' },
+  es: { featured: 'Destacado', listen: 'Escuchar', continue: 'Seguir escuchando', chapters: 'Capítulos', chapter: 'Capítulo', about: 'Sobre el libro', back: 'Atrás', download: 'Descargar', downloaded: 'Descargado', downloading: 'Descargando…', speed: 'Velocidad', uiLang: 'Idioma de la app', bookLang: 'Idioma del libro', close: 'Cerrar', children: 'Cuento infantil', offlineNote: 'Los capítulos descargados se reproducen sin conexión.', min: 'min', notStarted: 'Aún no empezado' },
 };
 
 const SPEEDS = [0.75, 1, 1.25, 1.5];
 
 let book = null;
-let uiLang = localStorage.getItem(LS_UI) || 'tr';
-let contentLang = localStorage.getItem(LS_CONTENT) || 'tr';
+let appLang = localStorage.getItem(LS_APP) || 'tr';
+// playerLang: oynatıcıdaki geçici istisna — null ise appLang takip edilir.
+let playerLang = localStorage.getItem(LS_PLAYER) || null;
 let currentChapter = null; // number
 let currentLang = null; // audio language actually loaded
 let speedIdx = 1;
@@ -29,7 +34,9 @@ let seeking = false;
 const $ = (id) => document.getElementById(id);
 const audio = $('audio');
 
-function t(key) { return (I18N[uiLang] || I18N.tr)[key]; }
+function t(key) { return (I18N[appLang] || I18N.tr)[key]; }
+// dinlenen dil: oynatıcı istisnası varsa o, yoksa uygulama dili
+function effLang() { return playerLang || appLang; }
 function langName(code) { const l = LANGS.find((x) => x.code === code); return l ? l.name : code; }
 function langFlag(code) { const l = LANGS.find((x) => x.code === code); return l ? l.flag : ''; }
 
@@ -55,24 +62,24 @@ function totalDur(lang) { return book.chapters.reduce((s, c) => s + (c.duration[
 
 // ---------- render ----------
 function renderAll() {
-  document.documentElement.lang = uiLang;
-  // üst bar dil butonu = içerik dili (dinlenen dil)
-  $('langBtnFlag').textContent = langFlag(contentLang);
-  $('langBtnName').textContent = langName(contentLang);
-  $('fullLangFlag').textContent = langFlag(contentLang);
-  $('fullLangName').textContent = langName(contentLang);
+  document.documentElement.lang = appLang;
+  // üst bar dil butonu = dinlenen dil (istisna varsa o, yoksa uygulama dili)
+  $('langBtnFlag').textContent = langFlag(effLang());
+  $('langBtnName').textContent = langName(effLang());
+  $('fullLangFlag').textContent = langFlag(effLang());
+  $('fullLangName').textContent = langName(effLang());
 
-  // başlık/açıklama = içerik dilindeki gerçek başlık (SSOT kuralı)
-  $('heroTitle').textContent = book.title[contentLang];
-  $('detailTitle').textContent = book.title[contentLang];
-  $('fullTitle').textContent = book.title[contentLang];
-  $('heroDesc').textContent = book.description[contentLang];
-  $('detailDesc').textContent = book.description[contentLang];
+  // başlık/açıklama = dinlenen dildeki gerçek başlık (SSOT kuralı)
+  $('heroTitle').textContent = book.title[effLang()];
+  $('detailTitle').textContent = book.title[effLang()];
+  $('fullTitle').textContent = book.title[effLang()];
+  $('heroDesc').textContent = book.description[effLang()];
+  $('detailDesc').textContent = book.description[effLang()];
   const meta = t('children') + ' · 5 ' + t('chapters').toLowerCase();
   $('heroMeta').textContent = meta;
   $('detailMeta').textContent = meta;
 
-  // arayüz dizgileri = arayüz dili
+  // arayüz dizgileri = uygulama dili
   $('featuredLabel').textContent = t('featured');
   $('heroPlayLabel').textContent = t('listen');
   $('detailPlayLabel').textContent = t('listen');
@@ -82,10 +89,11 @@ function renderAll() {
   $('backLabel').textContent = t('back');
   $('offlineNote').textContent = t('offlineNote');
   $('sheetUiLabel').textContent = t('uiLang');
-  $('sheetContentLabel').textContent = t('contentLang');
   $('sheetCloseBtn').textContent = t('close');
+  $('playerSheetLabel').textContent = t('bookLang');
+  $('playerSheetCloseBtn').textContent = t('close');
   $('downloadLabel').textContent = t('download');
-  $('miniTitle').textContent = book.title[contentLang];
+  $('miniTitle').textContent = book.title[effLang()];
 
   renderChapterLists();
   renderContinue();
@@ -126,8 +134,8 @@ function renderChapterLists() {
   home.innerHTML = '';
   detail.innerHTML = '';
   book.chapters.forEach((c) => {
-    home.appendChild(chapterRow(c, contentLang));
-    detail.appendChild(chapterRow(c, contentLang));
+    home.appendChild(chapterRow(c, effLang()));
+    detail.appendChild(chapterRow(c, effLang()));
   });
   refreshDownloadMarks();
 }
@@ -139,57 +147,82 @@ function renderContinue() {
   const c = chapterByNum(last.chapter);
   if (!c) { card.classList.add('hidden'); return; }
   card.classList.remove('hidden');
-  $('continueChapter').textContent = c.title[last.lang] + ' · ' + fmt(last.pos);
-  const dur = c.duration[last.lang] || 0;
+  $('continueChapter').textContent = c.title[effLang()] + ' · ' + fmt(last.pos);
+  const dur = c.duration[effLang()] || 0;
   $('continueBar').style.width = dur > 0 ? Math.min(100, (last.pos / dur) * 100) + '%' : '0%';
   $('continueTime').textContent = dur > 0 ? fmt(last.pos) + ' / ' + fmt(dur) : fmt(last.pos);
 }
 
 function renderSheet() {
+  // Ana dil sayfası: SADECE uygulama dili (tek ana ayar).
   const ui = $('uiLangList');
-  const co = $('contentLangList');
   ui.innerHTML = '';
-  co.innerHTML = '';
   LANGS.forEach((l) => {
     const r1 = document.createElement('button');
     r1.type = 'button';
-    r1.className = 'lang-row' + (uiLang === l.code ? ' active' : '');
-    r1.innerHTML = '<span class="flag">' + l.flag + '</span><span class="lang-name">' + l.name + '</span>' + (uiLang === l.code ? '<span class="check">✓</span>' : '');
-    r1.addEventListener('click', () => { uiLang = l.code; localStorage.setItem(LS_UI, uiLang); renderAll(); });
+    r1.className = 'lang-row' + (appLang === l.code ? ' active' : '');
+    r1.innerHTML = '<span class="flag">' + l.flag + '</span><span class="lang-name">' + l.name + '</span>' + (appLang === l.code ? '<span class="check">✓</span>' : '');
+    r1.addEventListener('click', () => { setAppLang(l.code); });
     ui.appendChild(r1);
+  });
+}
 
-    const r2 = document.createElement('button');
-    r2.type = 'button';
-    r2.className = 'lang-row' + (contentLang === l.code ? ' active' : '');
-    r2.innerHTML = '<span class="flag">' + l.flag + '</span><span class="lang-name">' + l.name + '</span><span class="check">' + (contentLang === l.code ? '✓' : '5 ' + t('chapters').toLowerCase()) + '</span>';
-    r2.addEventListener('click', () => { setContentLang(l.code); });
-    co.appendChild(r2);
+function renderPlayerSheet() {
+  // Oynatıcı dil sayfası: SADECE çalan kitabın dili (uygulama diline dokunmaz).
+  const list = $('playerLangList');
+  list.innerHTML = '';
+  LANGS.forEach((l) => {
+    const r = document.createElement('button');
+    r.type = 'button';
+    r.className = 'lang-row' + (effLang() === l.code ? ' active' : '');
+    r.innerHTML = '<span class="flag">' + l.flag + '</span><span class="lang-name">' + l.name + '</span>' + (effLang() === l.code ? '<span class="check">✓</span>' : '');
+    r.addEventListener('click', () => { setPlayerLang(l.code); });
+    list.appendChild(r);
   });
 }
 
 // ---------- dil ----------
-function setContentLang(code) {
-  if (code === contentLang) { closeSheet(); return; }
-  contentLang = code;
-  localStorage.setItem(LS_CONTENT, code);
+function setAppLang(code) {
+  if (code === appLang) { closeSheet(); return; }
+  appLang = code;
+  playerLang = null; // uygulama dili değişince istisna silinir, hepsi değişir
+  localStorage.setItem(LS_APP, code);
+  localStorage.removeItem(LS_PLAYER);
   closeSheet();
-  // oynatıcıdaki dil değişimi sadece bu kitabı etkiler, kaldığı chapter'dan devam eder
+  // çalarken değişirse aynı saniyeden devam eder
   if (currentChapter != null) {
     const wasPlaying = !audio.paused;
-    loadChapter(currentChapter, code, wasPlaying);
+    const sec = audio.currentTime || 0;
+    loadChapter(currentChapter, code, wasPlaying, sec);
+  }
+  renderAll();
+}
+
+function setPlayerLang(code) {
+  closePlayerSheet();
+  if (code === effLang()) return;
+  // istisna: sadece bu kitap; uygulama diline dokunmaz
+  playerLang = (code === appLang) ? null : code;
+  if (playerLang) localStorage.setItem(LS_PLAYER, playerLang);
+  else localStorage.removeItem(LS_PLAYER);
+  if (currentChapter != null) {
+    const wasPlaying = !audio.paused;
+    const sec = audio.currentTime || 0; // BAŞA SARMA: aynı saniyeden devam
+    loadChapter(currentChapter, code, wasPlaying, sec);
   }
   renderAll();
 }
 
 // ---------- oynatıcı ----------
-function loadChapter(n, lang, autoplay) {
+function loadChapter(n, lang, autoplay, resumePos) {
   const c = chapterByNum(n);
   if (!c) return;
   currentChapter = n;
   currentLang = lang;
   audio.src = c.audio[lang];
   audio.playbackRate = SPEEDS[speedIdx];
-  const pos = getPos(lang, n);
+  // resumePos verildiyse (dil değişimi) AYNI SANİYEDEN devam et; yoksa kayıtlı yerden
+  const pos = (resumePos != null) ? resumePos : getPos(lang, n);
   audio.addEventListener('loadedmetadata', function onMeta() {
     audio.removeEventListener('loadedmetadata', onMeta);
     const dur = c.duration[lang] || audio.duration || 0;
@@ -201,13 +234,13 @@ function loadChapter(n, lang, autoplay) {
   syncPlayerUI();
 }
 
-function playChapter(n, lang, autoplay) {
-  loadChapter(n, lang, autoplay);
+function playChapter(n, lang, autoplay, resumePos) {
+  loadChapter(n, lang, autoplay, resumePos);
   showDetail(false);
 }
 
 function togglePlay() {
-  if (!currentChapter) { playChapter(1, contentLang, true); return; }
+  if (!currentChapter) { playChapter(1, effLang(), true); return; }
   if (audio.paused) audio.play().catch(() => {});
   else audio.pause();
 }
@@ -271,7 +304,7 @@ async function refreshDownloadMarks() {
     const c = chapterByNum(n);
     const dl = row.querySelector('.chapter-dl');
     if (!c || !dl) return;
-    if (await isDownloaded(c, contentLang)) {
+    if (await isDownloaded(c, effLang())) {
       dl.classList.add('done');
       dl.textContent = '✓';
     }
@@ -310,6 +343,16 @@ function closeSheet() {
   $('sheetScrim').classList.add('hidden');
   $('langSheet').classList.add('hidden');
 }
+function openPlayerSheet() {
+  renderPlayerSheet();
+  $('sheetScrim').classList.remove('hidden');
+  $('playerLangSheet').classList.remove('hidden');
+}
+function closePlayerSheet() {
+  $('sheetScrim').classList.add('hidden');
+  $('playerLangSheet').classList.add('hidden');
+}
+function closeAllSheets() { closeSheet(); closePlayerSheet(); }
 
 // ---------- yardımcı ----------
 function escapeHtml(s) {
@@ -318,25 +361,27 @@ function escapeHtml(s) {
 
 // ---------- olaylar ----------
 $('langBtn').addEventListener('click', openSheet);
-$('fullLangBtn').addEventListener('click', openSheet);
+$('fullLangBtn').addEventListener('click', openPlayerSheet);
 $('sheetCloseBtn').addEventListener('click', closeSheet);
-$('sheetScrim').addEventListener('click', closeSheet);
+$('playerSheetCloseBtn').addEventListener('click', closePlayerSheet);
+$('sheetScrim').addEventListener('click', closeAllSheets);
 $('backBtn').addEventListener('click', () => showDetail(false));
 $('heroCover').addEventListener('click', () => showDetail(true));
 $('heroTitle').addEventListener('click', () => showDetail(true));
+// kaldığı yerden devam: dinlenen dilde (istisna/app), aynı saniyeden
 $('heroPlayBtn').addEventListener('click', () => {
   const last = getLast();
-  if (last && last.chapter) playChapter(last.chapter, last.lang, true);
-  else playChapter(1, contentLang, true);
+  if (last && last.chapter) playChapter(last.chapter, effLang(), true, last.pos);
+  else playChapter(1, effLang(), true);
 });
 $('detailPlayBtn').addEventListener('click', () => {
   const last = getLast();
-  if (last && last.chapter) playChapter(last.chapter, last.lang, true);
-  else playChapter(1, contentLang, true);
+  if (last && last.chapter) playChapter(last.chapter, effLang(), true, last.pos);
+  else playChapter(1, effLang(), true);
 });
 $('continueBtn').addEventListener('click', () => {
   const last = getLast();
-  if (last) playChapter(last.chapter, last.lang, true);
+  if (last) playChapter(last.chapter, effLang(), true, last.pos);
 });
 $('miniPlayBtn').addEventListener('click', togglePlay);
 $('miniInfo').addEventListener('click', () => $('fullPlayer').classList.remove('hidden'));
@@ -386,13 +431,13 @@ fetch('data/book.json')
   .then((b) => {
     book = b;
     renderAll();
-    // kaldığı yer varsa mini oynatıcıyı hazır tut (çalma)
+    // kaldığı yer varsa mini oynatıcıyı hazır tut (çalma) — dinlenen dilde, aynı saniyeden
     const last = getLast();
     if (last && last.chapter) {
       currentChapter = last.chapter;
-      currentLang = last.lang;
+      currentLang = effLang();
       const c = chapterByNum(last.chapter);
-      audio.src = c.audio[last.lang];
+      audio.src = c.audio[effLang()];
       audio.playbackRate = SPEEDS[speedIdx];
       audio.addEventListener('loadedmetadata', function onMeta() {
         audio.removeEventListener('loadedmetadata', onMeta);

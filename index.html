@@ -104,15 +104,21 @@
   </div>
 </div>
 
-<!-- Dil seçimi bottom sheet -->
+<!-- Dil seçimi bottom sheet — SADECE uygulama dili (tek ana ayar) -->
 <div id="sheetScrim" class="scrim hidden"></div>
 <div id="langSheet" class="sheet hidden" role="dialog" aria-label="Dil seçimi">
   <div class="sheet-handle"></div>
-  <p class="sheet-title" id="sheetUiLabel">Arayüz dili</p>
+  <p class="sheet-title" id="sheetUiLabel">Uygulama dili</p>
   <div id="uiLangList" class="lang-list"></div>
-  <p class="sheet-title" id="sheetContentLabel">İçerik dili</p>
-  <div id="contentLangList" class="lang-list"></div>
   <button id="sheetCloseBtn" class="btn-primary sheet-close" type="button">Kapat</button>
+</div>
+
+<!-- Oynatıcı dil seçimi bottom sheet — SADECE çalan kitabın dili -->
+<div id="playerLangSheet" class="sheet hidden" role="dialog" aria-label="Kitap dili">
+  <div class="sheet-handle"></div>
+  <p class="sheet-title" id="playerSheetLabel">Kitap dili</p>
+  <div id="playerLangList" class="lang-list"></div>
+  <button id="playerSheetCloseBtn" class="btn-primary sheet-close" type="button">Kapat</button>
 </div>
 
 <audio id="audio" preload="metadata"></audio>
