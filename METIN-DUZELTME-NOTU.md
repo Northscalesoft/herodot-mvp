@@ -41,3 +41,14 @@ Sıra düzgün: soba → battaniye → "en sıcak şey nedir?" → ekmek sepeti 
 - Yeni süreler: TR 163.5 sn, EN 201.8 sn, ES 151.6 sn (Aria ile yeniden seslendirildi).
 - Not: EN bölüm 2 (3 dk 22 sn) ve EN bölüm 3 (4,3 dk) 2-3 dk format hedefinin üstünde — metin kısaltma kararı Burhan'da.
 - Bölüm 3-5 satır satır okundu, temiz: 3'te Mırnav'ın sepete bakışı + "en sıcak yer" sorusu, 4'te "Bir, iki, üç!" sayımı, 5'te topun ekmeklerin yanında çıkışı ve "yardım istemek de bir marifettir" — hepsi birbirine bağlanıyor.
+
+## 2026-12-01 — 5 bölüm ders haritasıyla yeniden yazıldı (Burhan onayı)
+- Karar: metinler daha öğretici + daha kısa. Her bölüm tek ders, ders sahnede gösteriliyor, sonda ahlak cümlesi yok.
+- B1 "Her şeyin bir yeri var": sabah düzeni korundu; EKLENDİ: topun kaybına sebep — Rojek dün akşam topu mutfakta bırakmış, yerine koymamış. Pijamayı düzgün katlaması ile topu ortada bırakması arasındaki karşıtlık dersi gösteriyor.
+- B2 "Benzemek aynı olmak değildir": kırmızı yanlış alarm ikiye indi (çiçek + elma; tüy sahnesi çıktı). "Kırmızı olmak yetmiyor" Rojek'in kendi düşüncesi olarak sahnede. SON 1 Ara düzeltmesindeki haliyle aynen korundu (kuş eve işaret ediyor, "O zaman mutfağa bak bakalım").
+- B3 "İpuçlarını takip et": mutfak + Mırnav'ın sepete bakışı + hamurdan top + babanın "Topun en çok nereyi severdi?" sorusu korundu; çaydanlık/kedi sürtünmesi gibi dolgu sahneler çıktı.
+- B4 "Düşünerek ara": en sıcak yer akıl yürütmesi + fırın kapağı uyarısı + "Bir, iki, üç!" sayımı + "Acaba top muydu?" kancası korundu; kedi betimlemesi tekrarı ve babanın ikinci sayımı çıkarıldı.
+- B5 "Yardım istemek marifettir + topu yerine koymak": "Yardım istemek de bir marifettir" ve babanın çocukluk hikâyesi korundu; EKLENDİ: topun sepete nasıl girdiği açıklandı (dün akşam yuvarlanmış, sabah anne ekmekleri üstüne koymuş) ve kapanış "Bundan sonra topum hep burada uyuyacak" — 1. bölümle halka tamamlandı.
+- ES tuzağı: "acercarse" hiçbir metinde kullanılmadı.
+- Yeni süreler (sn): TR [72.5, 131.6, 146.4, 100.5, 104.0] toplam 555.0 (eski 744.7, -190 sn); EN [73.9, 110.0, 124.4, 95.4, 101.1] toplam 504.8 (eski 847.8, -343 sn); ES [83.1, 105.3, 141.2, 87.5, 95.6] toplam 512.7 (eski 714.8, -202 sn).
+- NOT — TTS hızı çalışmadan çalışmaya değişiyor: aynı TR bölüm 2 metni ilk seslendirmede 192.3 sn, tekrar seslendirmede 131.6 sn çıktı; EN bölüm 2 de ilk denemede geçici hatayla yarıda kaldı, tekrarı 110.0 sn. Süreler o anki dosyaların ölçümüdür; metin kısalması + hız değişimi birlikte etki etti. TR bölüm 3 (146.4 sn) sınıra yakın.

@@ -8,9 +8,9 @@
     "tr": "audio/rojek-evde/tr/chapter-1.mp3"
    },
    "duration": {
-    "en": 114.07,
-    "es": 124.44,
-    "tr": 119.33
+    "tr": 72.5,
+    "en": 73.9,
+    "es": 83.1
    },
    "number": 1,
    "title": {
@@ -26,9 +26,9 @@
     "tr": "audio/rojek-evde/tr/chapter-2.mp3"
    },
    "duration": {
-    "tr": 163.5,
-    "en": 201.8,
-    "es": 151.6
+    "tr": 131.6,
+    "en": 110.0,
+    "es": 105.3
    },
    "number": 2,
    "title": {
@@ -44,9 +44,9 @@
     "tr": "audio/rojek-evde/tr/chapter-3.mp3"
    },
    "duration": {
-    "en": 255.43,
-    "es": 162.55,
-    "tr": 159.07
+    "tr": 146.4,
+    "en": 124.4,
+    "es": 141.2
    },
    "number": 3,
    "title": {
@@ -62,9 +62,9 @@
     "tr": "audio/rojek-evde/tr/chapter-4.mp3"
    },
    "duration": {
-    "en": 151.8,
-    "es": 159.07,
-    "tr": 138.41
+    "tr": 100.5,
+    "en": 95.4,
+    "es": 87.5
    },
    "number": 4,
    "title": {
@@ -80,9 +80,9 @@
     "tr": "audio/rojek-evde/tr/chapter-5.mp3"
    },
    "duration": {
-    "en": 124.73,
-    "es": 117.12,
-    "tr": 144.41
+    "tr": 104.0,
+    "en": 101.1,
+    "es": 95.6
    },
    "number": 5,
    "title": {
