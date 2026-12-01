@@ -1,0 +1,107 @@
+{
+ "category": "children",
+ "chapters": [
+  {
+   "audio": {
+    "en": "audio/rojek-evde/en/chapter-1.mp3",
+    "es": "audio/rojek-evde/es/chapter-1.mp3",
+    "tr": "audio/rojek-evde/tr/chapter-1.mp3"
+   },
+   "duration": {
+    "en": 114.07,
+    "es": 124.44,
+    "tr": 119.33
+   },
+   "number": 1,
+   "title": {
+    "en": "Morning and the Missing Ball",
+    "es": "La mañana y la pelota perdida",
+    "tr": "Sabah ve Kayıp Top"
+   }
+  },
+  {
+   "audio": {
+    "en": "audio/rojek-evde/en/chapter-2.mp3",
+    "es": "audio/rojek-evde/es/chapter-2.mp3",
+    "tr": "audio/rojek-evde/tr/chapter-2.mp3"
+   },
+   "duration": {
+    "en": 152.47,
+    "es": 156.12,
+    "tr": 195.77
+   },
+   "number": 2,
+   "title": {
+    "en": "Searching the Garden",
+    "es": "Buscando en el jardín",
+    "tr": "Bahçede Arama"
+   }
+  },
+  {
+   "audio": {
+    "en": "audio/rojek-evde/en/chapter-3.mp3",
+    "es": "audio/rojek-evde/es/chapter-3.mp3",
+    "tr": "audio/rojek-evde/tr/chapter-3.mp3"
+   },
+   "duration": {
+    "en": 255.43,
+    "es": 162.55,
+    "tr": 159.07
+   },
+   "number": 3,
+   "title": {
+    "en": "The Cat in the Kitchen",
+    "es": "El gato de la cocina",
+    "tr": "Mutfakta Kedi"
+   }
+  },
+  {
+   "audio": {
+    "en": "audio/rojek-evde/en/chapter-4.mp3",
+    "es": "audio/rojek-evde/es/chapter-4.mp3",
+    "tr": "audio/rojek-evde/tr/chapter-4.mp3"
+   },
+   "duration": {
+    "en": 151.8,
+    "es": 159.07,
+    "tr": 138.41
+   },
+   "number": 4,
+   "title": {
+    "en": "The Warmest Hiding Place",
+    "es": "El escondite más cálido",
+    "tr": "En Sıcak Saklanma Yeri"
+   }
+  },
+  {
+   "audio": {
+    "en": "audio/rojek-evde/en/chapter-5.mp3",
+    "es": "audio/rojek-evde/es/chapter-5.mp3",
+    "tr": "audio/rojek-evde/tr/chapter-5.mp3"
+   },
+   "duration": {
+    "en": 124.73,
+    "es": 117.12,
+    "tr": 144.41
+   },
+   "number": 5,
+   "title": {
+    "en": "The Ball Is Found",
+    "es": "La pelota aparece",
+    "tr": "Top Bulundu"
+   }
+  }
+ ],
+ "cover": "covers/rojek-evde.jpg",
+ "description": {
+  "en": "Rojek's red ball is gone! As the sun, the rooster, the dog and the cat help him search, Rojek learns that the best hiding places are the warmest ones.",
+  "es": "¡La pelota roja de Rojek ha desaparecido! Con la ayuda del sol, el gallo, el perro y el gato, Rojek descubre que los mejores escondites son los más cálidos.",
+  "tr": "Rojek'in kırmızı topu kayboldu! Güneş, horoz, köpek ve kedi ona yardım ederken Rojek topun en umulmadık yerde olduğunu öğrenir."
+ },
+ "slug": "rojek-evde",
+ "title": {
+  "en": "Rojek and the Lost Ball",
+  "es": "Rojek y la pelota perdida",
+  "tr": "Rojek ve Kayıp Top"
+ }
+}

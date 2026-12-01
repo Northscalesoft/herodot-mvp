@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#121212">
+<title>Herodot — Rojek ve Kayıp Top</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">Herodot</div>
+  <button id="langBtn" class="lang-btn" type="button" aria-label="Dil seçimi">
+    <span id="langBtnFlag">🇹🇷</span><span id="langBtnName">Türkçe</span><span class="chev">▾</span>
+  </button>
+</header>
+
+<main id="homeView" class="view">
+  <section class="hero">
+    <p class="eyebrow" id="featuredLabel">Öne çıkan</p>
+    <img id="heroCover" class="hero-cover" src="covers/rojek-evde.jpg" alt="Rojek ve Kayıp Top kapağı">
+    <h1 id="heroTitle">Rojek ve Kayıp Top</h1>
+    <p id="heroMeta" class="meta">Çocuk hikâyesi · 5 bölüm</p>
+    <p id="heroDesc" class="desc"></p>
+    <button id="heroPlayBtn" class="btn-primary" type="button">▶ <span id="heroPlayLabel">Dinle</span></button>
+  </section>
+
+  <section id="continueCard" class="continue hidden">
+    <p class="section-title" id="continueLabel">Kaldığın yerden devam</p>
+    <button id="continueBtn" class="continue-btn" type="button">
+      <img class="continue-cover" src="covers/rojek-evde.jpg" alt="">
+      <span class="continue-text">
+        <span id="continueChapter" class="continue-chapter"></span>
+        <span class="continue-progress"><span id="continueBar"></span></span>
+        <span id="continueTime" class="continue-time"></span>
+      </span>
+      <span class="continue-play">▶</span>
+    </button>
+  </section>
+
+  <section class="chapters-preview">
+    <p class="section-title" id="chaptersLabel">Bölümler</p>
+    <div id="homeChapterList" class="chapter-list"></div>
+  </section>
+</main>
+
+<main id="detailView" class="view hidden">
+  <button id="backBtn" class="back-btn" type="button">← <span id="backLabel">Geri</span></button>
+  <section class="detail">
+    <img id="detailCover" class="detail-cover" src="covers/rojek-evde.jpg" alt="Rojek ve Kayıp Top kapağı">
+    <h1 id="detailTitle">Rojek ve Kayıp Top</h1>
+    <p id="detailMeta" class="meta">Çocuk hikâyesi · 5 bölüm</p>
+    <p id="detailDesc" class="desc"></p>
+    <button id="detailPlayBtn" class="btn-primary" type="button">▶ <span id="detailPlayLabel">Dinle</span></button>
+    <p class="offline-note" id="offlineNote"></p>
+  </section>
+  <section>
+    <p class="section-title" id="detailChaptersLabel">Bölümler</p>
+    <div id="detailChapterList" class="chapter-list"></div>
+  </section>
+</main>
+
+<!-- Mini oynatıcı -->
+<div id="miniPlayer" class="mini-player hidden">
+  <button id="miniInfo" class="mini-info" type="button">
+    <img class="mini-cover" src="covers/rojek-evde.jpg" alt="">
+    <span class="mini-text">
+      <span id="miniTitle" class="mini-title"></span>
+      <span id="miniChapter" class="mini-chapter"></span>
+    </span>
+  </button>
+  <button id="miniPlayBtn" class="mini-play" type="button" aria-label="Oynat / Duraklat">▶</button>
+  <div class="mini-progress"><span id="miniBar"></span></div>
+</div>
+
+<!-- Tam ekran oynatıcı -->
+<div id="fullPlayer" class="full-player hidden" role="dialog" aria-label="Oynatıcı">
+  <div class="full-top">
+    <button id="fullCloseBtn" class="icon-btn" type="button" aria-label="Kapat">✕</button>
+    <button id="fullLangBtn" class="lang-btn" type="button">
+      <span id="fullLangFlag">🇹🇷</span><span id="fullLangName">Türkçe</span><span class="chev">▾</span>
+    </button>
+  </div>
+  <img id="fullCover" class="full-cover" src="covers/rojek-evde.jpg" alt="Rojek ve Kayıp Top kapağı">
+  <h2 id="fullTitle">Rojek ve Kayıp Top</h2>
+  <p id="fullChapter" class="full-chapter"></p>
+  <div class="seek-row">
+    <span id="posTime">0:00</span>
+    <input id="seekBar" type="range" min="0" max="100" value="0" step="0.1" aria-label="İlerleme">
+    <span id="durTime">0:00</span>
+  </div>
+  <div class="controls">
+    <button id="prevBtn" class="icon-btn big" type="button" aria-label="Önceki bölüm">⏮</button>
+    <button id="back15Btn" class="icon-btn" type="button" aria-label="15 saniye geri">↺ 15</button>
+    <button id="playBtn" class="play-btn" type="button" aria-label="Oynat / Duraklat">▶</button>
+    <button id="fwd15Btn" class="icon-btn" type="button" aria-label="15 saniye ileri">15 ↻</button>
+    <button id="nextBtn" class="icon-btn big" type="button" aria-label="Sonraki bölüm">⏭</button>
+  </div>
+  <div class="full-actions">
+    <button id="speedBtn" class="pill-btn" type="button">1x</button>
+    <button id="downloadBtn" class="pill-btn" type="button">↓ <span id="downloadLabel">İndir</span></button>
+  </div>
+</div>
+
+<!-- Dil seçimi bottom sheet -->
+<div id="sheetScrim" class="scrim hidden"></div>
+<div id="langSheet" class="sheet hidden" role="dialog" aria-label="Dil seçimi">
+  <div class="sheet-handle"></div>
+  <p class="sheet-title" id="sheetUiLabel">Arayüz dili</p>
+  <div id="uiLangList" class="lang-list"></div>
+  <p class="sheet-title" id="sheetContentLabel">İçerik dili</p>
+  <div id="contentLangList" class="lang-list"></div>
+  <button id="sheetCloseBtn" class="btn-primary sheet-close" type="button">Kapat</button>
+</div>
+
+<audio id="audio" preload="metadata"></audio>
+<script src="app.js"></script>
+</body>
+</html>
