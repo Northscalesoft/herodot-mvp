@@ -106,14 +106,16 @@ function chapterRow(c, lang) {
   row.type = 'button';
   row.className = 'chapter-row';
   row.dataset.chapter = c.number;
-  if (currentChapter === c.number && currentLang === lang) row.classList.add('playing');
+  const isCurrent = currentChapter === c.number && currentLang === lang;
+  const isPlaying = isCurrent && !audio.paused;
+  if (isCurrent) row.classList.add('playing');
   const pos = getPos(lang, c.number);
   const dur = c.duration[lang] || 0;
   const sub = pos > 5 && dur > 0 && pos < dur - 5
     ? fmt(pos) + ' / ' + fmt(dur)
     : t('chapter') + ' ' + c.number;
   row.innerHTML =
-    '<span class="chapter-num">' + (currentChapter === c.number && currentLang === lang ? '♪' : c.number) + '</span>' +
+    '<span class="chapter-num">' + (isPlaying ? '<span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>' : (isCurrent ? '♪' : c.number)) + '</span>' +
     '<span class="chapter-main"><span class="chapter-title">' + escapeHtml(c.title[lang]) + '</span>' +
     '<span class="chapter-sub">' + escapeHtml(sub) + '</span></span>' +
     '<span class="chapter-dur">' + fmtDur(dur) + '</span>';
@@ -232,6 +234,7 @@ function loadChapter(n, lang, autoplay, resumePos) {
   });
   $('miniPlayer').classList.remove('hidden');
   syncPlayerUI();
+  renderChapterLists();
 }
 
 function playChapter(n, lang, autoplay, resumePos) {
@@ -277,8 +280,8 @@ function updateProgress() {
 }
 
 audio.addEventListener('timeupdate', updateProgress);
-audio.addEventListener('play', syncPlayerUI);
-audio.addEventListener('pause', syncPlayerUI);
+audio.addEventListener('play', () => { syncPlayerUI(); renderChapterLists(); });
+audio.addEventListener('pause', () => { syncPlayerUI(); renderChapterLists(); });
 audio.addEventListener('ended', () => {
   if (currentChapter != null && currentChapter < book.chapters.length) {
     loadChapter(currentChapter + 1, currentLang, true);
