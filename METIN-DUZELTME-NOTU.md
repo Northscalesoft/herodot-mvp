@@ -52,3 +52,10 @@ Sıra düzgün: soba → battaniye → "en sıcak şey nedir?" → ekmek sepeti 
 - ES tuzağı: "acercarse" hiçbir metinde kullanılmadı.
 - Yeni süreler (sn): TR [72.5, 131.6, 146.4, 100.5, 104.0] toplam 555.0 (eski 744.7, -190 sn); EN [73.9, 110.0, 124.4, 95.4, 101.1] toplam 504.8 (eski 847.8, -343 sn); ES [83.1, 105.3, 141.2, 87.5, 95.6] toplam 512.7 (eski 714.8, -202 sn).
 - NOT — TTS hızı çalışmadan çalışmaya değişiyor: aynı TR bölüm 2 metni ilk seslendirmede 192.3 sn, tekrar seslendirmede 131.6 sn çıktı; EN bölüm 2 de ilk denemede geçici hatayla yarıda kaldı, tekrarı 110.0 sn. Süreler o anki dosyaların ölçümüdür; metin kısalması + hız değişimi birlikte etki etti. TR bölüm 3 (146.4 sn) sınıra yakın.
+
+## 2026-12-01 — Draft-v2 yayında (Burhan 16:24'te onayladı)
+- 5 bölüm × TR/EN/ES, hepsi ≤600 karakter, bölüm başına max 1 dk. Dersler hem sahnede hem açıkça söyleniyor.
+- Süreler (ölçülen): TR 42.6 / 33.2 / 45.4 / 47.3 / 42.1 sn; EN 37.8 / 54.0 / 38.7 / 40.7 / 34.8 sn; ES 39.9 / 40.3 / 47.2 / 42.9 / 39.3 sn. Toplam TR ~3,5 dk, EN ~3,4 dk, ES ~3,5 dk.
+- QC (süre + tepe + transkript): 14/15 PASS. Tek FAIL: EN bölüm 2 — iki denemede de aynı geçişte ("Rojek ran home") döngüye giriyor, ~17 sn uydurma ("They found a red ball on the bench below the kitchen window." tekrarı); kaynak cümlelerin hepsi okunmuş, düşen yok. En iyi deneme (54.0 sn) yayında, sorun raporda işaretli.
+- Tepe notları: TR bölüm 5 (0.985), ES bölüm 2 (0.964), ES bölüm 4 (0.984), ES bölüm 5 (0.983) — 0.99 eşiğinin altında ama sınırda.
+- Kural: her seslendirme yayınlanmadan önce transkriptle metne karşı kontrol edilir.
